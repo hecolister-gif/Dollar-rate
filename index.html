@@ -1,1 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dollar to Naira Today - Black Market Rate, Bitcoin Price | NaijaRates</title>
+<meta name="description" content="Dollar to Naira today: black market estimate, official reference rate, Bitcoin and USDT prices, converter and news.">
+<meta name="keywords" content="dollar to naira today, black market rate, bitcoin price naira, USDT to naira, CBN rate">
+<meta property="og:title" content="Dollar to Naira Today | NaijaRates">
+<meta property="og:description" content="Naira and crypto rates, converter and news.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"NaijaRates"}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--n:#0A0F2A;--g:#00C853;--r:#E11D48;--y:#FFB800;--bg:#F8FAFC;--c:#fff;--t:#0A0F2A;--m:#64748b}
+.dark{--bg:#060918;--c:#121838;--t:#eef2ff;--m:#94a3b8}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:15px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,.big,.logo{font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:9;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--c) 80%,transparent);padding:10px 4vw;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;margin-right:auto}
+nav{display:flex;gap:14px;overflow-x:auto;font-weight:600}
+.dot{width:9px;height:9px;border-radius:9px;background:var(--g);animation:p 1.4s infinite}
+.off .dot{background:var(--y)}
+@keyframes p{50%{opacity:.25}}
+main,.wrap{max-width:1100px;margin:auto;padding:20px 4vw}
+.hero{background:linear-gradient(135deg,#0A0F2A,#1b2a6b);color:#fff;padding:44px 4vw 0;text-align:center;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:12px 0}
+.tick{white-space:nowrap;padding:12px 0;margin-top:24px}
+.tick div{display:inline-block;animation:s 22s linear infinite;padding-left:100%}
+@keyframes s{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.tick div{padding:0;white-space:normal}}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--c);border-radius:16px;padding:18px;box-shadow:0 6px 24px #0a0f2a14;margin-bottom:16px;overflow-wrap:anywhere}
+.grid .card{margin:0}
+.big{font-size:30px;font-weight:800}
+.up{color:var(--g)}.dn{color:var(--r)}.mu{color:var(--m);font-size:13px}
+button,.btn{background:var(--n);color:#fff;border:0;border-radius:10px;padding:9px 14px;font:600 14px Inter,sans-serif;cursor:pointer;display:inline-block;margin:3px}
+.dark button,.dark .btn{background:#2b3a82}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #94a3b866;background:var(--c);color:var(--t);font:inherit;margin:4px 0}
+input[type=checkbox]{width:auto}
+.badge{display:inline-block;border-radius:30px;padding:3px 12px;background:#00c85322;font-size:13px;font-weight:600}
+.warn{background:#ffb80033}
+table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{padding:10px;text-align:left;border-bottom:1px solid #94a3b833}
+.scroll{overflow-x:auto}
+.ad{background:linear-gradient(120deg,#f97316,#e11d48);color:#fff}
+.sh{background:linear-gradient(120deg,#db2777,#7c3aed);color:#fff}
+img{max-width:100%;border-radius:12px}
+.ph{height:120px;border-radius:12px;background:linear-gradient(135deg,#0A0F2A,#00C853);display:grid;place-items:center;font-size:40px}
+footer{background:var(--n);color:#cbd5e1;padding:28px 4vw;margin-top:30px}
+.wa{position:fixed;right:16px;bottom:16px;background:#25D366;color:#fff;border-radius:40px;padding:12px 18px;font-weight:600;box-shadow:0 6px 20px #0004}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#/">💵 NaijaRates</a><span class="dot" title="Status"></span><button id="dm" aria-label="Dark mode">🌙</button>
+<nav><a href="#/">Home</a><a href="#/dollar">Dollar</a><a href="#/crypto">Crypto</a><a href="#/calculator">Calculator</a><a href="#/news">News</a><a href="#/admin">Admin</a></nav></header>
+<div id="app"></div>
+<footer><p><b>NaijaRates</b>. Not financial advice. Black market figures are estimates; confirm with your dealer.</p><p id="robot"></p><p><a href="#/about">About</a> · <a href="#/shoutout">Shout-outs</a> · <a href="#/privacy">Privacy</a> · <a href="#/terms">Terms</a></p></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+<script>
+const WHATSAPP='2340000000000'; // put your number here
+// Defaults only. Admin saves are stored on Netlify and override these for every visitor.
+let PUBLIC=/*PUBLIC*/{"ads":[],"shouts":[],"news":[],"seo":{},"manual":null}/*ENDPUBLIC*/;
+const SEED=/*SEED*/{"t":1797235200000,"robot":0,"official":1396.49,"black":1520,"coins":[],"fx":{}}/*END*/;
+
+const $=s=>document.querySelector(s);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^(https?:|mailto:|#)/.test(u||'')?esc(u):'#';
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,70);
+const money=(n,s='₦')=>n==null?'—':s+Number(n).toLocaleString('en-NG',{maximumFractionDigits:n<10?4:2});
+const when=t=>{if(!t)return 'never';const m=Math.round((Date.now()-t)/60000),d=new Date(t);return d.toLocaleString('en-NG',{dateStyle:'medium',timeStyle:'short'})+' ('+(m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' days')+' ago)'};
+const DEF={auto:true,ri:5,ni:30,premium:100,max:50,keys:'Dollar to Naira today\nBitcoin price today\nNaira devaluation CBN\nCrypto Nigeria',apis:'https://open.er-api.com/v6/latest/USD\nhttps://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,binancecoin,solana,dogecoin,cardano,ripple&vs_currencies=usd,ngn&include_24hr_change=true&include_market_cap=true'};
+let S={...DEF},PW='';
+let R=get('nr_rates',null);if(!R||SEED.t>R.t)R={chg:{},...SEED};
+let live=false,busy=false,timers=[];
+const list=k=>PUBLIC[k]??[];
+const seo=()=>PUBLIC.seo||{};
+const manual=()=>PUBLIC.manual;
+const rates=()=>{const m=manual();if(!m?.on)return R;const c=R.coins.map(x=>x.id=='bitcoin'&&m.btc?{...x,ngn:+m.btc}:x.id=='tether'&&m.usdt?{...x,ngn:+m.usdt}:x);
+return{...R,coins:c,official:+m.official||R.official,black:+m.black||(m.premium?(+m.official||R.official)+ +m.premium:R.black),verified:m.t}};
+const coin=id=>rates().coins.find(c=>c.id==id)||{};
+const gnews=q=>'https://api.allorigins.win/raw?url='+encodeURIComponent('https://news.google.com/rss/search?q='+encodeURIComponent(q)+'&hl=en-NG&gl=NG&ceid=NG:en');
+const req=async u=>{const r=await fetch(u,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw r.status;return r};
+async function rss(q){const x=new DOMParser().parseFromString(await(await req(gnews(q))).text(),'text/xml');return[...x.querySelectorAll('item')].map(i=>({title:i.querySelector('title')?.textContent.replace(/ - [^-]+$/,'')||'',link:i.querySelector('link')?.textContent,t:Date.parse(i.querySelector('pubDate')?.textContent)}))}
+
+async function fetchRates(){
+if(busy)return;if(!navigator.onLine){live=false;return render()}
+busy=true;const[u1,u2]=S.apis.split('\n');
+const[o,c]=await Promise.allSettled([req(u1).then(r=>r.json()),req(u2).then(r=>r.json())]);
+const old=R,n={...R,chg:{...R.chg}};
+live=o.status=='fulfilled'&&!!o.value.rates?.NGN;
+if(live){n.official=o.value.rates.NGN;n.fx=o.value.rates;n.black=n.official+ +S.premium;n.src='estimate (official + ₦'+S.premium+')';
+ try{for(const i of await rss('Dollar to Naira today black market')){if(Date.now()-i.t>1728e5||!/black|parallel/i.test(i.title))continue;
+  const v=(i.title.match(/\d,?\d{3}/g)||[]).map(s=>+s.replace(',','')).find(v=>v>n.official*1.01&&v<n.official*1.25&&v!=2026);
+  if(v){n.black=v;n.src='news headline scan';break}}}catch{}
+ n.t=Date.now();for(const k of['official','black'])if(old[k])n.chg[k]=(n[k]-old[k])/old[k]*100}
+if(c.status=='fulfilled')n.coins=Object.entries(c.value).map(([id,v])=>({id,usd:v.usd,ngn:v.ngn,ch:v.usd_24h_change,cap:v.usd_market_cap,t:Date.now()}));
+R=n;put('nr_rates',R);
+if(live){const h=get('nr_history',[]),d=new Date().toDateString(),p={d,v:R.black};h.at(-1)?.d==d?h[h.length-1]=p:h.push(p);put('nr_history',h.slice(-30))}
+busy=false;render()}
+
+const NEWS=[['Why the black market and official dollar rates differ','CBN','The official rate reflects trades in the Nigerian Foreign Exchange Market. Street dealers price by their own cash supply and demand.'],
+['How to get a fair rate when selling dollars','Dollar','Compare at least two dealers, confirm whether the quote is buying or selling, and count the naira before you hand over notes.'],
+['What is USDT and why do Nigerians use it?','Crypto','USDT is a token designed to track one US dollar. It can still lose its peg, and sending on the wrong network can lose your funds.'],
+['Staying safe with P2P crypto trades','Crypto','Release coins only after money shows in your own bank app. Never rely on a screenshot.'],
+['Converting remittances: what to check','Dollar','Look at the final naira amount after fees, not only the headline rate.'],
+['Reading the CBN reference rate','CBN','The reference rate is published after trading, so the latest figure often belongs to the previous business day.']].map(([title,cat,summary])=>({title,cat,summary,slug:slug(title),auto:false}));
+const allNews=()=>{const a=[...list('news'),...get('nr_news',[]).filter(x=>x.auto)],m=new Map([...a,...(a.length<6?NEWS:[])].filter(x=>!list('del').includes(x.slug)).map(x=>[x.slug,x]));return[...m.values()]};
+async function fetchNews(){
+if(!navigator.onLine)return;
+const res=await Promise.allSettled(S.keys.split('\n').filter(Boolean).map(rss));
+const found=res.flatMap(r=>r.value?.slice(0,8)||[]).filter(i=>i.title).sort((a,b)=>b.t-a.t).map(i=>({...i,slug:slug(i.title),auto:true,cat:/cbn|devalu|central bank/i.test(i.title)?'CBN':/crypto|bitcoin|usdt|ethereum/i.test(i.title)?'Crypto':'Dollar',summary:'Headline collected from Google News, published '+new Date(i.t).toDateString()+'. Open the source to read the full story.'}));
+const m=new Map([...found,...get('nr_news',[]).filter(x=>x.auto)].map(x=>[x.slug,x]));
+if(found.length){put('nr_news',[...m.values()].slice(0,+S.max));if(!location.hash.includes('admin'))render()}}
+
+const pct=v=>v==null?'<span class="mu">no change data</span>':`<b class="${v<0?'dn':'up'}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(2)}%</b>`;
+const status=()=>{const v=rates();return v.verified?`<span class="badge">Verified by Admin: ${when(v.verified)}</span>`:live?`<span class="badge">🟢 LIVE, updated ${when(v.t)}</span><p class="mu">Source: APIs; black market: ${esc(v.src)}</p>`:`<span class="badge warn">${navigator.onLine?'🟡 Showing last saved rate':'🟡 OFFLINE, showing last saved rate'}</span><p>Last updated: ${when(v.t)}<br>⚠️ Price may have changed, connect to internet to refresh.</p>`};
+const ads=p=>list('ads').filter(a=>a.on&&a.pos==p).map(a=>`<div class="card ad"><small>Ad · ${esc(a.company)}</small><h3>${esc(a.title)}</h3>${a.image?`<img src="${url(a.image)}" alt="">`:''}<p>${esc(a.text)}</p><a class="btn" href="${url(a.link)}" target="_blank" rel="sponsored noopener">${esc(a.button||'Learn more')}</a></div>`).join('');
+const wa=t=>'https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(t);
+function cards(){const v=rates(),b=coin('bitcoin'),u=coin('tether');return`<div class="grid">${[['Black market (estimate)',v.black,v.chg?.black],['Official (reference)',v.official,v.chg?.official],['Bitcoin',b.ngn,b.ch],['USDT',u.ngn,u.ch]].map(([n,p,c])=>`<div class="card"><h3>${n}</h3><div class="big">${money(p)}</div>${pct(c)}<p class="mu">${when(v.verified||v.t)}</p><a class="btn" target="_blank" href="${wa('I want to buy or sell: '+n)}">Buy / Sell</a></div>`).join('')}</div>`}
+const conv=()=>`<div class="card"><h2>Converter</h2><input id="amt" type="number" value="100" aria-label="Amount"><select id="from" aria-label="From"><option>USD<option>EUR<option>GBP<option>BTC<option>USDT</select><button id="swap">⇄ Swap</button><select id="to" aria-label="To"><option>NGN<option>USD</select><div class="big up" id="out"></div><p class="mu">NGN results use the black market estimate.</p>${[10,50,100,500,1000].map(n=>`<button data-q="${n}">$${n}</button>`).join('')}<button id="copy">Copy result</button></div>`;
+let rev=false;
+function calc(){if(!$('#out'))return;const v=rates(),f=$('#from').value,to=$('#to').value,a=+$('#amt').value;
+const usd={USD:1,EUR:v.fx.EUR&&1/v.fx.EUR,GBP:v.fx.GBP&&1/v.fx.GBP,BTC:coin('bitcoin').usd,USDT:coin('tether').usd||1}[f];
+const k=usd&&usd*(to=='NGN'?v.black:1);
+$('#out').textContent=!k?'Connect once to load this rate':rev?money(a/k,'')+' '+f:money(a*k,to=='NGN'?'₦':'$');$('#amt').placeholder=rev?to:f;$('#swap').textContent=rev?`⇄ ${to} → ${f}`:`⇄ ${f} → ${to}`}
+const table=()=>`<div class="card scroll"><h2>Crypto prices</h2><table><tr><th>#<th>Coin<th>NGN / USD<th>24h<th>Market cap<th></tr>${rates().coins.map((c,i)=>`<tr><td>${i+1}<td><b>${esc(c.id)}</b><td>${money(c.ngn)}<br><span class="mu">${money(c.usd,'$')}</span><td>${pct(c.ch)}<td>${c.cap?'$'+(c.cap/1e9).toFixed(1)+'B':'—'}<td><a class="btn" href="${wa('Trade '+c.id)}" target="_blank">Trade</a>`).join('')||'<tr><td colspan="6">Go online once to load prices.'}</table></div>`;
+const news=n=>`<h2>News</h2><div class="grid two">${allNews().slice(0,n).map(x=>`<a class="card" href="#/news/${x.slug}">${x.image?`<img src="${url(x.image)}" alt="">`:`<div class="ph">${x.cat=='Crypto'?'₿':x.cat=='CBN'?'🏦':'💵'}</div>`}<span class="badge">${esc(x.cat)}</span> <span class="badge warn">${x.auto?'🤖 AUTO':'✍️ Editor'}</span><h3>${esc(x.title)}</h3><p class="mu">${get('nr_views',{})[x.slug]||0} views on this device</p></a>`).join('')}</div>`;
+const chart=()=>`<div class="card"><h2>7-day dollar chart</h2><canvas id="cv" width="700" height="260" style="width:100%"></canvas><p class="mu" id="cn"></p></div>`;
+function draw(){const cv=$('#cv');if(!cv)return;const h=get('nr_history',[]).slice(-7),x=cv.getContext('2d');if(h.length<2){$('#cn').textContent='The chart fills in as rates are saved on different days.';return}
+const v=h.map(p=>p.v),lo=Math.min(...v)-5,hi=Math.max(...v)+5,X=i=>30+i*640/(h.length-1),Y=n=>220-(n-lo)/(hi-lo)*190;
+x.clearRect(0,0,700,260);x.strokeStyle='#00C853';x.lineWidth=4;x.beginPath();v.forEach((n,i)=>x.lineTo(X(i),Y(n)));x.stroke();x.fillStyle='#64748b';x.font='16px sans-serif';x.textAlign='center';h.forEach((p,i)=>{x.fillText(p.d.slice(4,10),X(i),250);x.fillText(Math.round(p.v),X(i),Y(p.v)-10)})}
+const shouts=()=>list('shouts').filter(s=>s.on).map(s=>`<div class="card sh"><h3>🎉 ${esc(s.title)}</h3><p>${esc(s.message)}</p><small>From ${esc(s.from)} to ${esc(s.to)}</small></div>`).join('');
+
+const PAGES={about:'NaijaRates tracks Naira and crypto prices for Nigerians.',privacy:'We keep rates and preferences in your browser storage. Third-party APIs, analytics and ad networks may receive your IP address.',terms:'Disclaimer: information only, not financial advice. Rates can be delayed or wrong. Confirm before you trade.'};
+function article(s){const x=allNews().find(n=>n.slug==s);if(!x)return'<p>Story not found. <a href="#/news">Back to news</a></p>';
+const v=get('nr_views',{});v[s]=(v[s]||0)+1;put('nr_views',v);document.title=x.title+' | NaijaRates';const u=encodeURIComponent(location.href),t=encodeURIComponent(x.title);
+return`<p class="mu"><a href="#/">Home</a> / <a href="#/news">News</a></p><div class="card"><span class="badge">${esc(x.cat)}</span><h1>${esc(x.title)}</h1>${x.image?`<img src="${url(x.image)}" alt="">`:''}<p>${esc(x.summary)}</p>${x.link?`<a class="btn" href="${url(x.link)}" target="_blank" rel="noopener">Read source</a>`:''}${ads('In-Article')}<p>${[['WhatsApp','https://wa.me/?text='+t+'%20'+u],['X','https://x.com/intent/post?text='+t+'&url='+u],['Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],['Telegram','https://t.me/share/url?url='+u+'&text='+t]].map(([n,l])=>`<a class="btn" target="_blank" href="${l}">${n}</a>`).join('')}<button id="cl">Copy link</button></p><a href="#/news">← Back</a></div><h3>Related</h3>${allNews().filter(n=>n.cat==x.cat&&n.slug!=s).slice(0,4).map(n=>`<p><a href="#/news/${n.slug}">${esc(n.title)}</a></p>`).join('')}`}
+
+/* ---------- admin ---------- */
+const FORMS={news:['title','cat:Dollar|Crypto|CBN','image','summary*'],ads:['title','company','pos:Top|In-Article|Sidebar|Between Rates','image','text*','link','button','price=₦15k/week'],shouts:['title','to','from','message*','price=₦2k']};
+let tab='Rates',edit=null;
+const field=(f,o={})=>{const[,k,type,val]=f.match(/^(\w+)([*:=])?(.*)$/),v=o[k]??(type=='='?val:'');return`<label>${k}${type==':'?`<select name="${k}">${val.split('|').map(p=>`<option ${p==v?'selected':''}>${p}`).join('')}</select>`:type=='*'?`<textarea name="${k}" rows="3">${esc(v)}</textarea>`:`<input name="${k}" value="${esc(v)}">`}</label>`};
+const form=(fs,o,label)=>`<form id="f">${fs.map(f=>field(f,o)).join('')}<button>${label}</button></form>`;
+function admin(){
+if(!PW)return`<form id="login" class="card" style="max-width:340px;margin:40px auto"><h2>Admin</h2><input type="password" id="pw" placeholder="Password"><button>Log in</button></form>`;
+let body='';const m=manual()||{};
+if(tab=='Rates')body=form(['black','official','btc','usdt','premium'],m,'Save rates')+`<label><input type="checkbox" id="mon" ${m.on?'checked':''}> Use manual only (BTC and USDT are in ₦)</label>`;
+else if(FORMS[tab.toLowerCase()]||tab=='Shout-Out'){const k=tab=='Shout-Out'?'shouts':tab.toLowerCase(),a=k=='news'?allNews():list(k);
+body=form(FORMS[k],a[edit]||{},'Publish')+a.map((x,i)=>`<p>${k=='news'?(x.auto?'🤖':'✍️'):x.on?'🟢':'⚪'} ${esc(x.title)} <button data-a="edit" data-i="${i}">Edit</button>${k!='news'?`<button data-a="on" data-i="${i}">On/Off</button>`:''}<button data-a="del" data-i="${i}">Delete</button></p>`).join('')}
+else if(tab=='SEO')body=form(['ga*','adsense*','verify*','siteUrl','siteName','description*','keywords*'],seo(),'Save')+'<p>Paste full tags. To submit to Google: 1) open Search Console, 2) add your site URL, 3) paste the verification meta tag into index.html &lt;head&gt;, 4) verify, 5) request indexing.</p>';
+else body=form(['auto:true|false','ri:1|5|10|30','ni:15|30|60','keys*','premium','apis*','max'],{...S,auto:String(S.auto)},'Save')+`<button data-a="test">Test</button><button data-a="reset">Reset</button><pre class="scroll">${esc(JSON.stringify(S,null,1))}</pre>`;
+return`<div class="card">${status()}<p>Last fetch: ${when(R.t)} · ${allNews().length} news · ${list('ads').length} ads · auto ${S.auto?'on':'off'}</p><button data-a="auto">Toggle auto</button><button data-a="rates">Refresh Rates Now</button><button data-a="news">Fetch News Now</button><button data-a="out">Logout</button></div><p>${['Rates','News','Ads','Shout-Out','SEO','Automation'].map(t=>`<button data-tab="${t}">${t}</button>`).join('')}</p><div class="card">${body}</div>`}
+const apply=c=>{PUBLIC={...PUBLIC,...c};S={...DEF,...PUBLIC.settings}};
+const api=(pw,data)=>fetch('/api/admin',{method:'POST',headers:{'x-admin-password':pw},body:JSON.stringify({data})}).then(async r=>{if(!r.ok)throw new Error(r.status==429?'Too many tries. Wait 3 minutes.':await r.text())});
+async function push(change){const next={...PUBLIC,...change};
+try{await api(PW,next)}catch(e){alert('Not saved: '+e.message);return false}
+apply(next);put('nr_public',next);inject();schedule();return true}
+const loadConfig=async()=>{try{const c=await(await req('/api/config')).json();put('nr_public',c);apply(c)}catch{apply(get('nr_public',{}))}};
+const key=()=>tab=='Shout-Out'?'shouts':tab.toLowerCase();
+async function save(d){let c;
+if(tab=='Rates')c={manual:{...d,on:$('#mon').checked,t:Date.now()}};
+else if(tab=='SEO')c={seo:d};
+else if(tab=='Automation')c={settings:{...d,auto:d.auto=='true'}};
+else{const k=key();
+if(k=='news'){const o=edit!=null&&allNews()[edit],s=o?o.slug:slug(d.title);c={news:[{...d,slug:s,auto:false},...list('news').filter(x=>x.slug!=s)]}}
+else{const a=[...list(k)];edit!=null?a[edit]={...a[edit],...d}:a.push({...d,on:true});c={[k]:a}}}
+if(await push(c)){edit=null;render();alert('Saved ✅ for all visitors')}}
+async function act(a,i){const k=key();
+if(a=='rates')return fetchRates();if(a=='news')return fetchNews().then(render);
+if(a=='test')return Promise.all(S.apis.split('\n').map(u=>req(u).then(()=>'OK').catch(()=>'FAILED'))).then(r=>alert('APIs: '+r.join(', ')));
+if(a=='out'){PW='';edit=null}
+if(a=='auto')await push({settings:{...S,auto:!S.auto}});
+if(a=='reset')await push({settings:{...DEF}});
+if(a=='edit')edit=i;
+if(a=='on'){const l=list(k).map((x,j)=>j==i?{...x,on:!x.on}:x);await push({[k]:l})}
+if(a=='del'&&confirm('Delete this item?')){const s=k=='news'&&allNews()[i].slug;await push(s?{del:[...list('del'),s],news:list('news').filter(x=>x.slug!=s)}:{[k]:list(k).filter((x,j)=>j!=i)});edit=null}
+render()}
+
+function render(){
+const[p,s]=location.hash.slice(2).split('/'),v=rates();document.title='Dollar to Naira Today - Black Market Rate, Bitcoin Price | NaijaRates';
+document.body.classList.toggle('off',!live);
+let h='';
+if(!p)h=`<section class="hero"><span class="badge">✨ #1 Dollar & Crypto Rates in Nigeria</span><h1>Dollar to Naira Today: ${money(v.black)}<br>Check Before You Sell</h1><div class="tick"><div>USD ${money(v.black)} &nbsp; • &nbsp; ${['bitcoin','ethereum','tether'].map((id,i)=>['BTC','ETH','USDT'][i]+' '+money(coin(id).ngn)).join(' &nbsp; • &nbsp; ')}</div></div></section><main>${ads('Top')}${status()} <button data-a="rates">Refresh Rates Now</button>${cards()}${ads('Between Rates')}${conv()}${table()}${chart()}${shouts()}${ads('Sidebar')}${news(6)}</main>`;
+else{h=p=='admin'?admin():p=='dollar'?status()+cards()+chart():p=='crypto'?status()+table():p=='calculator'?status()+conv():p=='news'?(s?article(s):news(50)):p=='shoutout'?'<h2>Shout-outs</h2>'+(shouts()||'<p>No shout-outs yet. Send yours on WhatsApp for ₦2k.</p>'):`<div class="card"><h2>${esc(p)}</h2><p>${PAGES[p]||'Page not found.'}</p></div>`;h='<main>'+h+'</main>'}
+$('#app').innerHTML=h;$('#robot').textContent='Robot last update: '+(SEED.robot?when(SEED.robot):'not run yet');calc();draw()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(b.id=='dm')put('nr_dark',document.body.classList.toggle('dark'));
+if(b.id=='swap'){rev=!rev;calc()}if(d.q){$('#amt').value=d.q;rev=false;$('#from').value='USD';calc()}
+if(b.id=='copy')navigator.clipboard.writeText($('#out').textContent).then(()=>b.textContent='Copied');
+if(b.id=='cl')navigator.clipboard.writeText(location.href).then(()=>b.textContent='Copied');
+if(d.tab){tab=d.tab;edit=null;render()}if(d.a)act(d.a,d.i==null?null:+d.i)});
+document.addEventListener('input',e=>{if(['amt','from','to'].includes(e.target.id))calc()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='login'){const p=$('#pw').value;api(p).then(()=>{PW=p;render()}).catch(x=>alert(x.message))}else save(Object.fromEntries(new FormData(e.target)))});
+function inject(){document.querySelectorAll('[data-seo]').forEach(n=>n.remove());const o=seo(),f=document.createRange().createContextualFragment((o.ga||'')+(o.adsense||'')+(o.verify||''));[...f.children].forEach(n=>n.dataset.seo=1);document.head.append(f);
+if(o.description)$('meta[name=description]').content=o.description;if(o.keywords)$('meta[name=keywords]').content=o.keywords;$('link[rel=canonical]').href=o.siteUrl||location.origin+location.pathname}
+function schedule(){timers.forEach(clearInterval);timers=S.auto?[setInterval(fetchRates,S.ri*6e4),setInterval(fetchNews,S.ni*6e4)]:[]}
+addEventListener('hashchange',()=>{edit=null;render();scrollTo(0,0)});
+addEventListener('online',()=>{fetchRates();fetchNews()});addEventListener('offline',()=>{live=false;render()});
+if(get('nr_dark'))document.body.classList.add('dark');
+$('#wa').href=wa('Hello NaijaRates');
+loadConfig().then(()=>{render();inject();schedule();fetchRates();fetchNews()});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
 
