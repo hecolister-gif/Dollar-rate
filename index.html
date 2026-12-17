@@ -190,7 +190,7 @@ const[p,s]=location.hash.slice(2).split('/'),v=rates();document.title='Dollar to
 document.body.classList.toggle('off',!live);
 let h='';
 if(!p)h=`<section class="hero"><span class="badge">✨ #1 Dollar & Crypto Rates in Nigeria</span><h1>Dollar to Naira Today: ${money(v.black)}<br>Check Before You Sell</h1><div class="tick"><div>USD ${money(v.black)} &nbsp; • &nbsp; ${['bitcoin','ethereum','tether'].map((id,i)=>['BTC','ETH','USDT'][i]+' '+money(coin(id).ngn)).join(' &nbsp; • &nbsp; ')}</div></div></section><main>${ads('Top')}${status()} <button data-a="rates">Refresh Rates Now</button>${cards()}${ads('Between Rates')}${conv()}${table()}${chart()}${shouts()}${ads('Sidebar')}${news(6)}</main>`;
-else{h=p=='admin'?admin():p=='dollar'?status()+cards()+chart():p=='crypto'?status()+table():p=='calculator'?status()+conv():p=='news'?(s?article(s):news(50)):p=='shoutout'?'<h2>Shout-outs</h2>'+(shouts()||'<p>No shout-outs yet. Send yours on WhatsApp for ₦2k.</p>'):`<div class="card"><h2>${esc(p)}</h2><p>${PAGES[p]||'Page not found.'}</p></div>`;h='<main>'+h+'</main>'}
+else{h=p=='panel123'?admin():p=='dollar'?status()+cards()+chart():p=='crypto'?status()+table():p=='calculator'?status()+conv():p=='news'?(s?article(s):news(50)):p=='shoutout'?'<h2>Shout-outs</h2>'+(shouts()||'<p>No shout-outs yet. Send yours on WhatsApp for ₦2k.</p>'):`<div class="card"><h2>${esc(p)}</h2><p>${PAGES[p]||'Page not found.'}</p></div>`;h='<main>'+h+'</main>'}
 $('#app').innerHTML=h;$('#robot').textContent='Robot last update: '+(SEED.robot?when(SEED.robot):'not run yet');calc();draw()}
 
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
